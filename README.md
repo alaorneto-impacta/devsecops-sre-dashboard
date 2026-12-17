@@ -1,92 +1,285 @@
-# DevSecOps & SRE Dashboard
+# Secure Delivery Dashboard
 
-> Secure Delivery Dashboard — Platform Engineering Academic Project
+[![Continuous Integration](https://github.com/alaorneto-impacta/devsecops-sre-dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alaorneto-impacta/devsecops-sre-dashboard/actions/workflows/ci.yml)
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![Status](https://img.shields.io/badge/status-in_development-orange)
-![DevSecOps](https://img.shields.io/badge/DevSecOps-CI%2FCD-00897B)
-![SRE](https://img.shields.io/badge/SRE-Reliability-1565C0)
+**Continuous Delivery, Quality and Reliability**
 
-## 1. Contexto acadêmico
+Projeto acadêmico desenvolvido para a disciplina
+Platform Engineering - DevSecOps & SRE Practices.
 
-- **Instituição:** Impacta
-- **Curso:** MBA em Arquitetura de Soluções Digitais
-- **Disciplina:** Platform Engineering - DevSecOps & SRE Practices
-- **Professor:** Fabiano da Silva Carneiro
-- **Aluno:** Alaor da Silva Crisóstomo Neto
-- **Turma:** 2026 - MBA AS_12
+## 1. Identificação acadêmica
 
-## 2. Objetivo
+| Item | Informação |
+|---|---|
+| Instituição | Impacta |
+| Curso | MBA em Arquitetura de Soluções Digitais |
+| Disciplina | Platform Engineering - DevSecOps & SRE Practices |
+| Professor | Fabiano da Silva Carneiro |
+| Autor | Alaor da Silva Crisóstomo Neto |
+| Ano | 2026 |
 
-Desenvolver uma aplicação web para demonstrar conceitos de
-DevSecOps e Site Reliability Engineering (SRE), utilizando
-um pipeline automatizado de integração e entrega contínua.
+## 2. Aplicação publicada
 
-## 3. Requisitos acadêmicos
+**[Acessar o Secure Delivery Dashboard](https://alaorneto-impacta.github.io/devsecops-sre-dashboard/)**
 
-- [ ] Pipeline automatizado de build e deploy
-- [ ] Pipeline com, no mínimo, três steps
-- [x] Repositório Git dedicado ao projeto
-- [ ] Aplicação com front-end funcional
+A aplicação está publicada no GitHub Pages por meio
+de um pipeline automatizado no GitHub Actions.
 
-## 4. Funcionalidades previstas
+## 3. Objetivo
 
-- Dashboard de confiabilidade
-- Service Level Indicator (SLI)
-- Service Level Objective (SLO)
-- Error Budget
-- Simulação de falhas
-- Indicadores demonstrativos de segurança
-- Visualização do fluxo CI/CD
+Demonstrar a aplicação prática dos conceitos de
+Platform Engineering, DevSecOps e Site Reliability
+Engineering (SRE), utilizando uma aplicação web
+integrada a um processo automatizado de entrega.
 
-## 5. Stack tecnológica
+O projeto combina desenvolvimento front-end,
+versionamento, integração contínua, qualidade de
+código, build, deploy e indicadores demonstrativos
+de confiabilidade.
+
+## 4. Requisitos acadêmicos
+
+- [x] Pipeline automatizado de build e deploy.
+- [x] Pipeline com, no mínimo, três steps.
+- [x] Repositório Git dedicado ao projeto.
+- [x] Aplicação com front-end funcional.
+
+## 5. Funcionalidades implementadas
+
+- Dashboard responsivo em React e TypeScript.
+- Indicador de disponibilidade (SLI).
+- Objetivo de confiabilidade (SLO).
+- Cálculo de Error Budget restante.
+- Identificação do status do serviço.
+- Simulação de três cenários operacionais.
+- Representação visual do pipeline CI/CD.
+- Identificação explícita dos dados simulados.
+
+## 6. Arquitetura da solução
+
+```mermaid
+flowchart LR
+    A[GitHub Codespaces] --> B[GitHub Repository]
+    B --> C[GitHub Actions]
+    C --> D[Build Artifact]
+    D --> E[GitHub Pages]
+    E --> F[Web Browser]
+```
+
+A solução utiliza uma arquitetura front-end
+estática, sem dependência de backend, banco de
+dados ou serviços corporativos.
+
+## 7. Stack tecnológica
 
 | Componente | Tecnologia |
 |---|---|
 | Desenvolvimento | GitHub Codespaces |
 | Front-end | React |
 | Linguagem | TypeScript |
-| Build | Vite |
-| Testes | Vitest |
-| Segurança | npm audit |
-| Versionamento | GitHub |
+| Estilização | CSS |
+| Runtime | Node.js 24 |
+| Dependências | npm |
+| Qualidade de código | ESLint |
+| Build | TypeScript e Vite |
+| Versionamento | Git e GitHub |
 | CI/CD | GitHub Actions |
-| Deploy | GitHub Pages |
+| Hospedagem | GitHub Pages |
 
-## 6. Pipeline proposto
+## 8. Pipeline CI/CD
+
+O pipeline está definido em:
+
+`.github/workflows/ci.yml`
+
+### Fluxo de entrega
 
 ```mermaid
 flowchart TD
-    A[GitHub Repository] --> B[Checkout]
-    B --> C[Build]
-    C --> D[Automated Tests]
-    D --> E[Security Scan]
-    E --> F[Deploy]
-    F --> G[Smoke Test]
-    G --> H[GitHub Pages]
+    A[Source - GitHub Repository]
+    B[Install - npm ci]
+    C[Quality - ESLint]
+    D[Build - TypeScript e Vite]
+    E[Pages Artifact]
+    F[Deploy - GitHub Pages]
+
+    A --> B --> C --> D
+    D --> E --> F
 ```
 
-## 7. Roadmap
+### Etapas principais
 
-- [x] Aprovação do conceito
-- [x] Criação do repositório
-- [ ] Configuração do Codespaces
-- [ ] Desenvolvimento da aplicação
-- [ ] Implementação dos testes
-- [ ] Implementação do pipeline
-- [ ] Validação de segurança
-- [ ] Deploy automatizado
-- [ ] Documentação e evidências
-- [ ] Release acadêmica v1.0.0
+| Etapa | Responsabilidade |
+|---|---|
+| Source | Obtenção do código versionado |
+| Install | Instalação reproduzível das dependências |
+| Quality | Análise estática com ESLint |
+| Build | Compilação e geração da aplicação |
+| Deploy | Publicação automatizada no GitHub Pages |
 
-## 8. Premissas
+### Gatilhos
 
-- Projeto exclusivamente acadêmico.
+- Pull Request direcionado à branch main.
+- Push na branch main.
+- Execução manual via workflow_dispatch.
+
+O deploy é condicionado à branch main e à
+conclusão bem-sucedida do job de qualidade e build.
+
+### Evidência de execução
+
+[GitHub Actions - Execução 9](https://github.com/alaorneto-impacta/devsecops-sre-dashboard/actions/runs/49952252593)
+
+A execução após o merge do Pull Request 5
+concluiu com sucesso os jobs de qualidade,
+build e deploy.
+
+## 9. Conceitos de SRE
+
+### Service Level Indicator (SLI)
+
+Percentual de requisições bem-sucedidas em
+relação ao total de requisições.
+
+SLI = (requisições bem-sucedidas / total) x 100
+
+### Service Level Objective (SLO)
+
+Objetivo de confiabilidade definido para o serviço.
+
+Neste projeto, o SLO demonstrativo é de 99,90%.
+
+### Error Budget
+
+Margem de falhas permitida pelo SLO.
+
+O percentual restante é calculado pela fórmula:
+
+Error Budget restante (%) =
+[1 - (100 - SLI) / (100 - SLO)] x 100
+
+Valores negativos representam consumo superior
+ao orçamento de erros permitido.
+
+## 10. Cenários operacionais
+
+| Cenário | SLI | SLO | Error Budget restante | Status |
+|---|---:|---:|---:|---|
+| Operação saudável | 99,95% | 99,90% | 50% | Dentro do SLO |
+| Operação degradada | 99,85% | 99,90% | -50% | Fora do SLO |
+| Incidente crítico | 99,00% | 99,90% | -900% | Fora do SLO |
+
+Os indicadores são recalculados conforme o
+cenário selecionado pelo usuário.
+
+Todos os dados são simulados para fins acadêmicos.
+
+## 11. Estrutura do repositório
+
+```text
+devsecops-sre-dashboard/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── dashboard/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   ├── main.tsx
+│   │   └── metrics.ts
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.ts
+└── README.md
+```
+
+## 12. Execução no GitHub Codespaces
+
+Abra o repositório no GitHub Codespaces e execute:
+
+```bash
+npm --prefix dashboard ci
+npm --prefix dashboard run dev -- --host 0.0.0.0
+```
+
+### Validação de qualidade
+
+```bash
+npm --prefix dashboard run lint
+```
+
+### Build de produção
+
+```bash
+npm --prefix dashboard run build
+```
+
+### Preview do build
+
+```bash
+npm --prefix dashboard run preview -- --host 0.0.0.0
+```
+
+Acesse a porta disponibilizada pelo Codespaces,
+utilizando o caminho /devsecops-sre-dashboard/.
+
+## 13. Validações realizadas
+
+- [x] Análise estática com ESLint.
+- [x] Build de produção.
+- [x] Validação funcional dos três cenários.
+- [x] Validação visual em desktop.
+- [x] Validação responsiva em dispositivos emulados.
+- [x] Integração contínua em Pull Requests.
+- [x] Deploy automatizado após merge.
+- [x] Validação funcional da aplicação publicada.
+
+## 14. Governança de desenvolvimento
+
+O desenvolvimento adotou:
+
+- Branches dedicadas por funcionalidade.
+- Commits com mensagens padronizadas.
+- Pull Requests para integração.
+- Validação automatizada antes dos merges.
+- Sincronização e limpeza das branches concluídas.
+- Registro documental das evidências.
+
+## 15. Limitações e evoluções futuras
+
+O projeto possui finalidade exclusivamente
+acadêmica e demonstrativa.
+
+- Os indicadores não representam telemetria real.
+- O dashboard não consulta sistemas de monitoramento.
+- A representação do pipeline não é um monitor
+  em tempo real do GitHub Actions.
+- ESLint não substitui testes automatizados
+  nem ferramentas de análise de segurança.
+- Testes unitários, security scans e smoke tests
+  automatizados são possibilidades de evolução.
+- O pipeline apresenta avisos não bloqueantes
+  de depreciação do Node.js 20 em actions do Pages.
+
+## 16. Premissas
+
 - Desenvolvimento integralmente em nuvem.
-- Nenhuma instalação de ferramentas no computador local.
-- Indicadores simulados para fins educacionais.
+- Utilização do navegador e GitHub Codespaces.
+- Nenhuma instalação de ferramentas locais.
 - Ausência de dados e credenciais corporativas.
+- Indicadores simulados para fins educacionais.
+
+## 17. Links do projeto
+
+- [Repositório GitHub](https://github.com/alaorneto-impacta/devsecops-sre-dashboard)
+- [Aplicação publicada](https://alaorneto-impacta.github.io/devsecops-sre-dashboard/)
+- [Pipeline CI/CD](https://github.com/alaorneto-impacta/devsecops-sre-dashboard/actions)
+- [Pull Requests](https://github.com/alaorneto-impacta/devsecops-sre-dashboard/pulls?q=is%3Apr)
 
 ---
 
-MBA Impacta | Platform Engineering | 2026
+**Alaor da Silva Crisóstomo Neto**
+
+MBA Impacta | Platform Engineering | DevSecOps & SRE | 2026
